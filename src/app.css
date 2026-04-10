@@ -1,0 +1,50 @@
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #1d2a33;
+  background:
+    radial-gradient(circle at top left, rgba(219, 237, 232, 0.95), transparent 34%),
+    linear-gradient(180deg, #f6f3ec 0%, #f8faf9 48%, #eef3f6 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --page-width: 1180px;
+  --panel-bg: rgba(255, 255, 255, 0.8);
+  --panel-border: rgba(52, 76, 93, 0.12);
+  --ink-soft: #536570;
+  --ink-muted: #6f8088;
+  --accent: #c85d42;
+  --accent-deep: #9a412d;
+  --teal: #1e6f74;
+  --highlight: #f1d7c7;
+  --shadow: 0 18px 48px rgba(44, 59, 70, 0.12);
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
