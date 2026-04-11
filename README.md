@@ -105,7 +105,7 @@ npm run dev
 Create a production build:
 
 ```bash
-npm run buil
+npm run build
 ```
 
 ## Project structure
