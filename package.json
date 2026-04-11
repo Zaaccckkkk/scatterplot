@@ -8,5 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "preprocess": "node scripts/preprocess-mapc.js"
+  },
+  "dependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "d3": "^7.9.0",
+    "svelte": "^5.55.3",
+    "vite": "^8.0.8"
   }
 }

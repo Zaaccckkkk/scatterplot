@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-04-10T20:53:46.372Z",
+  "generatedAt": "2026-04-11T02:00:51.688Z",
   "sourceFiles": [
     "raw_data/mapc_climate.csv",
     "raw_data/mapc_climate.dbf",
@@ -33,112 +33,112 @@
     {
       "id": "ovrcwdp",
       "description": "Proportion of occupied housing units with overcrowding (more than one occupant per room)",
-      "shortLabel": "occupied housing units with overcrowding (more than one occupant per room)",
+      "shortLabel": "Overcrowded housing",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "grpqp",
       "description": "Proportion of population living in group quarters",
-      "shortLabel": "living in group quarters",
+      "shortLabel": "Group quarters population",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "u5p",
       "description": "Proportion of population age 5 or below",
-      "shortLabel": "age 5 or below",
+      "shortLabel": "Children age 5 and under",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "p65p",
       "description": "Proportion of population age 65 and up",
-      "shortLabel": "age 65 and up",
+      "shortLabel": "Residents age 65 and over",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "disp",
       "description": "Percentage of population with a disability",
-      "shortLabel": "with a disability",
+      "shortLabel": "Residents with a disability",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "blt59p",
       "description": "Proportion of housing units built before 1960",
-      "shortLabel": "housing units built before 1960",
+      "shortLabel": "Homes built before 1960",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "blt80p",
       "description": "Proportion of housing units built in 1980 or later",
-      "shortLabel": "housing units built in 1980 or later",
+      "shortLabel": "Homes built since 1980",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "hrtdp",
       "description": "Proportion of population with cardiovascular disease",
-      "shortLabel": "with cardiovascular disease",
+      "shortLabel": "Cardiovascular disease",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "diabp",
       "description": "Proportion of population with diabetes",
-      "shortLabel": "with diabetes",
+      "shortLabel": "Diabetes prevalence",
       "coverageCount": 97,
       "coverageRate": 0.9603960396039604
     },
     {
       "id": "asthp",
       "description": "Asthma hospitalization rate (cases per 100 residents)",
-      "shortLabel": "Asthma hospitalization rate (cases per 100 residents)",
+      "shortLabel": "Asthma hospitalization rate",
       "coverageCount": 92,
       "coverageRate": 0.9108910891089109
     },
     {
       "id": "jobexpp",
       "description": "Population working outside (firefighters, construction workers, farmers, fishers, and forestry workers)",
-      "shortLabel": "working outside (firefighters, construction workers, farmers, fishers, and forestry workers)",
+      "shortLabel": "Outdoor workers",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "rhup",
       "description": "Proportion of housing units that are renter-occupied",
-      "shortLabel": "housing units that are renter-occupied",
+      "shortLabel": "Renter-occupied housing",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "mobhup",
       "description": "Proportion of occupied housing units that are mobile housing",
-      "shortLabel": "occupied housing units that are mobile housing",
+      "shortLabel": "Mobile housing",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "novehp",
       "description": "Proportion of occupied housing units with no vehicle",
-      "shortLabel": "occupied housing units with no vehicle",
+      "shortLabel": "Households without a vehicle",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "nointp",
       "description": "Percentage of households without internet access",
-      "shortLabel": "households without internet access",
+      "shortLabel": "Households without internet",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "hsplusp",
       "description": "Percentage of people with a HS diploma or higher",
-      "shortLabel": "People with a HS diploma or higher",
+      "shortLabel": "High school diploma or higher",
       "coverageCount": 101,
       "coverageRate": 1
     },
@@ -166,35 +166,35 @@
     {
       "id": "aln65p",
       "description": "Proportion of population age 65 and up living alone",
-      "shortLabel": "age 65 and up living alone",
+      "shortLabel": "Older adults living alone",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "hisp",
       "description": "Proportion population identifying as Hispanic",
-      "shortLabel": "Proportion population identifying as Hispanic",
+      "shortLabel": "Hispanic population",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "nhbp",
       "description": "Proportion of population identifying as Black or African-American",
-      "shortLabel": "identifying as Black or African-American",
+      "shortLabel": "Black population",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "nhasp",
       "description": "Proportion population identifying as Asian",
-      "shortLabel": "Proportion population identifying as Asian",
+      "shortLabel": "Asian population",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "nhothp",
       "description": "Proportion of population identifying as American Indian, Alaskan Native, Native Hawaiian, Pacific Islander, some other race, or two or more races",
-      "shortLabel": "identifying as American Indian, Alaskan Native, Native Hawaiian, Pacific Islander, some other race, or two or more races",
+      "shortLabel": "Other race or multiracial population",
       "coverageCount": 101,
       "coverageRate": 1
     },
@@ -208,49 +208,49 @@
     {
       "id": "lngisop",
       "description": "Linguistic isolation (no one over 14 speaking English very well)",
-      "shortLabel": "Linguistic isolation (no one over 14 speaking English very well)",
+      "shortLabel": "Linguistic isolation",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "dres15p",
       "description": "Population living in different residences from 5 years prior",
-      "shortLabel": "living in different residences from 5 years prior",
+      "shortLabel": "Moved in past 5 years",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "nohinsp",
       "description": "Proportion of population without health insurance",
-      "shortLabel": "without health insurance",
+      "shortLabel": "Residents without health insurance",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "avgtemp",
       "description": "Exposure (Raw): Average land surface temperature per housing unit above air temperature on a hot day",
-      "shortLabel": "Average land surface temperature per housing unit above air temperature on a hot day",
+      "shortLabel": "Average land-surface heat",
       "coverageCount": 101,
       "coverageRate": 1
     },
     {
       "id": "fzp",
       "description": "Exposure (Raw): Proportion of housing units in census tract located within a flood zone",
-      "shortLabel": "housing units in census tract located within a flood zone",
+      "shortLabel": "Housing in flood zone",
       "coverageCount": 100,
       "coverageRate": 0.9900990099009901
     },
     {
       "id": "slr8inp",
       "description": "Exposure (Raw): Proportion of housing units in each census tract expected to a 1% chance storm surge under the 8 in. sea level rise scenario",
-      "shortLabel": "housing units in each census tract expected to a 1% chance storm surge under the 8 in. sea level rise scenario",
+      "shortLabel": "Housing in 8-inch storm surge",
       "coverageCount": 15,
       "coverageRate": 0.1485148514851485
     },
     {
       "id": "slr339p",
       "description": "Exposure (Raw): Proportion of housing units in each census tract expected to a 1% chance storm surge under the 3.39 ft. (40 in.) sea level rise scenario",
-      "shortLabel": "housing units in each census tract expected to a 1% chance storm surge under the 3.39 ft. (40 in.) sea level rise scenario",
+      "shortLabel": "Housing in 40-inch storm surge",
       "coverageCount": 15,
       "coverageRate": 0.1485148514851485
     }

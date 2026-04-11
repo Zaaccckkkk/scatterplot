@@ -3,6 +3,7 @@ import path from "node:path";
 
 const RAW_CSV_PATH = path.join("raw_data", "mapc_climate.csv");
 const OUTPUT_PATH = path.join("src", "data", "mapc_municipal_climate.json");
+const OUTPUT_CSV_PATH = path.join("src", "data", "mapc_municipal_climate.csv");
 
 const metadata = {
   ct10_id: "Census 2010 Tract ID",
@@ -58,6 +59,41 @@ const metadata = {
   sens_fz: "Sensitivity index score for flood climate impacts: flood zone",
   ac_fz: "Adaptive capacity index score for flood climate impacts: flood zone",
   vul_fz: "Vulnerability index score for flood climate impacts: flood zone",
+};
+
+const shortLabels = {
+  ovrcwdp: "Overcrowded housing",
+  grpqp: "Group quarters population",
+  u5p: "Children age 5 and under",
+  p65p: "Residents age 65 and over",
+  disp: "Residents with a disability",
+  blt59p: "Homes built before 1960",
+  blt80p: "Homes built since 1980",
+  hrtdp: "Cardiovascular disease",
+  diabp: "Diabetes prevalence",
+  asthp: "Asthma hospitalization rate",
+  jobexpp: "Outdoor workers",
+  rhup: "Renter-occupied housing",
+  mobhup: "Mobile housing",
+  novehp: "Households without a vehicle",
+  nointp: "Households without internet",
+  hsplusp: "High school diploma or higher",
+  unempp: "Unemployment rate",
+  mhi: "Median household income",
+  povp: "Poverty rate",
+  aln65p: "Older adults living alone",
+  hisp: "Hispanic population",
+  nhbp: "Black population",
+  nhasp: "Asian population",
+  nhothp: "Other race or multiracial population",
+  sngparp: "Single-parent families",
+  lngisop: "Linguistic isolation",
+  dres15p: "Moved in past 5 years",
+  nohinsp: "Residents without health insurance",
+  avgtemp: "Average land-surface heat",
+  fzp: "Housing in flood zone",
+  slr8inp: "Housing in 8-inch storm surge",
+  slr339p: "Housing in 40-inch storm surge",
 };
 
 const scoreFieldMap = {
@@ -132,6 +168,19 @@ function parseCsv(text) {
     const values = parseCsvRow(line);
     return Object.fromEntries(header.map((column, index) => [column, values[index]]));
   });
+}
+
+function escapeCsvValue(value) {
+  if (value === null || value === undefined) {
+    return "";
+  }
+
+  const stringValue = String(value);
+  if (/[",\n]/.test(stringValue)) {
+    return `"${stringValue.replace(/"/g, '""')}"`;
+  }
+
+  return stringValue;
 }
 
 function toNumber(value) {
@@ -262,7 +311,7 @@ async function main() {
     return {
       id: field,
       description: metadata[field] ?? field,
-      shortLabel: makeShortLabel(metadata[field] ?? field),
+      shortLabel: shortLabels[field] ?? makeShortLabel(metadata[field] ?? field),
       coverageCount,
       coverageRate: coverageCount / municipalities.length,
     };
@@ -348,7 +397,28 @@ async function main() {
   };
 
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`);
-  console.log(`Wrote ${OUTPUT_PATH} with ${municipalities.length} municipalities.`);
+
+  const municipalityHeader = [
+    "municipality",
+    "muniId",
+    "tractCount",
+    ...candidateVariables,
+    ...new Set(Object.values(scoreFieldMap).flatMap((item) => Object.values(item))),
+  ];
+
+  const csvLines = [
+    municipalityHeader.join(","),
+    ...municipalities.map((municipality) =>
+      municipalityHeader
+        .map((field) => escapeCsvValue(municipality[field]))
+        .join(","),
+    ),
+  ];
+
+  await fs.writeFile(OUTPUT_CSV_PATH, `${csvLines.join("\n")}\n`);
+  console.log(
+    `Wrote ${OUTPUT_PATH} and ${OUTPUT_CSV_PATH} with ${municipalities.length} municipalities.`,
+  );
 }
 
 main().catch((error) => {

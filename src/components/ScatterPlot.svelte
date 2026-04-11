@@ -96,9 +96,23 @@
     onToggleSelection(null);
   }
 
+  function handlePlotKeydown(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handlePlotClick();
+    }
+  }
+
   function handlePointClick(event, municipality) {
     event.stopPropagation();
     onToggleSelection(municipality);
+  }
+
+  function handlePointKeydown(event, municipality) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onToggleSelection(municipality);
+    }
   }
 
   onMount(() => {
@@ -132,9 +146,22 @@
       preserveAspectRatio="none"
       role="img"
       aria-label={`${variable.shortLabel} versus ${dimensionLabel(dimension)} score`}
-      on:click={handlePlotClick}
     >
       <g transform={`translate(${margin.left},${margin.top})`}>
+        <rect
+          class="plot-background"
+          x="0"
+          y="0"
+          width={plotWidth}
+          height={plotHeight}
+          fill="transparent"
+          role="button"
+          tabindex="0"
+          aria-label="Clear the selected municipality for this scatter plot"
+          on:click={handlePlotClick}
+          on:keydown={handlePlotKeydown}
+        />
+
         {#each xScale.ticks(5) as tickValue}
           <line
             class="grid-line"
@@ -174,10 +201,14 @@
             stroke={isSelected || isHovered ? "#fffaf4" : "#dfe8eb"}
             stroke-width={isSelected ? 2.1 : 1}
             class="dot"
+            role="button"
+            tabindex="0"
+            aria-label={`Select ${point.municipality}`}
             on:mouseenter={(event) => handleDotEnter(event, point)}
             on:mousemove={(event) => handleDotEnter(event, point)}
             on:mouseleave={handleMouseLeave}
             on:click={(event) => handlePointClick(event, point.municipality)}
+            on:keydown={(event) => handlePointKeydown(event, point.municipality)}
           />
         {/each}
 
@@ -258,6 +289,10 @@
   .grid-line {
     stroke: rgba(140, 158, 168, 0.18);
     stroke-width: 1;
+  }
+
+  .plot-background {
+    outline: none;
   }
 
   .axis-label {
