@@ -31,7 +31,7 @@ export function titleCase(value) {
 
 export function dimensionLabel(value) {
   if (value === "adaptive_incapacity") {
-    return "Adaptive incapacity";
+    return "Adaptive Incapacity";
   }
 
   return titleCase(value);

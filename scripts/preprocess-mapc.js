@@ -1,5 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import {
+  DIMENSION_CONFIG,
+  VARIABLE_CONFIG_BY_ID,
+  defaultVariableIdsForSelection,
+  variableIdsForSelection,
+} from "../src/config/indicatorConfig.js";
 
 const RAW_CSV_PATH = path.join("raw_data", "mapc_climate.csv");
 const OUTPUT_PATH = path.join("src", "data", "mapc_municipal_climate.json");
@@ -204,36 +210,6 @@ function mean(values) {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function pearsonCorrelation(pairs) {
-  if (pairs.length < 8) {
-    return null;
-  }
-
-  const xs = pairs.map((pair) => pair[0]);
-  const ys = pairs.map((pair) => pair[1]);
-  const meanX = mean(xs);
-  const meanY = mean(ys);
-
-  let numerator = 0;
-  let denominatorX = 0;
-  let denominatorY = 0;
-
-  for (let index = 0; index < pairs.length; index += 1) {
-    const diffX = xs[index] - meanX;
-    const diffY = ys[index] - meanY;
-    numerator += diffX * diffY;
-    denominatorX += diffX ** 2;
-    denominatorY += diffY ** 2;
-  }
-
-  const denominator = Math.sqrt(denominatorX * denominatorY);
-  if (!denominator) {
-    return null;
-  }
-
-  return numerator / denominator;
-}
-
 function makeShortLabel(description) {
   return description
     .replace(/^Exposure \(Raw\):\s*/i, "")
@@ -303,71 +279,48 @@ async function main() {
     })
     .sort((left, right) => left.municipality.localeCompare(right.municipality));
 
-  const coverageThreshold = Math.ceil(municipalities.length * 0.75);
   const variableMeta = candidateVariables.map((field) => {
     const coverageCount = municipalities.filter((municipality) => municipality[field] !== null)
       .length;
+    const curatedConfig = VARIABLE_CONFIG_BY_ID[field];
 
     return {
       id: field,
       description: metadata[field] ?? field,
-      shortLabel: shortLabels[field] ?? makeShortLabel(metadata[field] ?? field),
+      shortLabel:
+        curatedConfig?.label ??
+        shortLabels[field] ??
+        makeShortLabel(metadata[field] ?? field),
       coverageCount,
       coverageRate: coverageCount / municipalities.length,
+      dimension: Object.entries(DIMENSION_CONFIG).find(([, value]) =>
+        (value.variables ?? Object.values(value.byHazard ?? {}).flat()).some(
+          (item) => item.id === field,
+        ),
+      )?.[0],
+      proxyFor: curatedConfig?.proxyFor ?? null,
     };
   });
 
-  const rankedVariables = {};
-  const defaultVariables = {};
+  const availableVariablesBySelection = Object.fromEntries(
+    Object.keys(scoreFieldMap).map((hazard) => [
+      hazard,
+      Object.keys(DIMENSION_CONFIG).reduce((accumulator, dimension) => {
+        accumulator[dimension] = variableIdsForSelection(dimension, hazard);
+        return accumulator;
+      }, {}),
+    ]),
+  );
 
-  for (const [hazard, dimensions] of Object.entries(scoreFieldMap)) {
-    rankedVariables[hazard] = {};
-    defaultVariables[hazard] = {};
-
-    for (const [dimension, scoreField] of Object.entries(dimensions)) {
-      const ranked = variableMeta
-        .map((item) => {
-          const pairs = municipalities
-            .filter(
-              (municipality) =>
-                municipality[item.id] !== null && municipality[scoreField] !== null,
-            )
-            .map((municipality) => [municipality[item.id], municipality[scoreField]]);
-
-          const correlation = pearsonCorrelation(pairs);
-          if (correlation === null) {
-            return null;
-          }
-
-          return {
-            id: item.id,
-            correlation,
-            absCorrelation: Math.abs(correlation),
-            pairCount: pairs.length,
-            coverageRate: item.coverageRate,
-          };
-        })
-        .filter(Boolean)
-        .sort((left, right) => right.absCorrelation - left.absCorrelation);
-
-      rankedVariables[hazard][dimension] = ranked.map((item) => item.id);
-
-      const broadCoverageDefaults = ranked
-        .filter((item) => item.pairCount >= coverageThreshold)
-        .slice(0, 4)
-        .map((item) => item.id);
-
-      const fallbackDefaults = ranked
-        .filter((item) => !broadCoverageDefaults.includes(item.id))
-        .slice(0, Math.max(0, 4 - broadCoverageDefaults.length))
-        .map((item) => item.id);
-
-      defaultVariables[hazard][dimension] = [
-        ...broadCoverageDefaults,
-        ...fallbackDefaults,
-      ];
-    }
-  }
+  const defaultVariablesBySelection = Object.fromEntries(
+    Object.keys(scoreFieldMap).map((hazard) => [
+      hazard,
+      Object.keys(DIMENSION_CONFIG).reduce((accumulator, dimension) => {
+        accumulator[dimension] = defaultVariableIdsForSelection(dimension, hazard);
+        return accumulator;
+      }, {}),
+    ]),
+  );
 
   const output = {
     generatedAt: new Date().toISOString(),
@@ -387,12 +340,23 @@ async function main() {
       notes: [
         "The raw CSV contains census-tract records, not municipality records.",
         "The website flood toggle uses the flood-zone score family because the 8-inch and 3.39-foot sea-level-rise fields are sparsely populated.",
+        "Dimension-specific variable selection follows the curated design reference rather than municipality-level correlation ranking.",
       ],
     },
     scoreFieldMap,
+    dimensionConfig: Object.fromEntries(
+      Object.entries(DIMENSION_CONFIG).map(([dimension, value]) => [
+        dimension,
+        {
+          label: value.label,
+          variables: value.variables ?? null,
+          byHazard: value.byHazard ?? null,
+        },
+      ]),
+    ),
+    availableVariablesBySelection,
+    defaultVariablesBySelection,
     variableMeta,
-    rankedVariables,
-    defaultVariables,
     municipalities,
   };
 

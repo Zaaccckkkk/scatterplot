@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-04-11T02:00:51.688Z",
+  "generatedAt": "2026-04-15T21:58:30.220Z",
   "sourceFiles": [
     "raw_data/mapc_climate.csv",
     "raw_data/mapc_climate.dbf",
@@ -14,7 +14,8 @@
     "method": "Arithmetic mean of tract-level fields grouped by municipality, with -9 treated as missing values.",
     "notes": [
       "The raw CSV contains census-tract records, not municipality records.",
-      "The website flood toggle uses the flood-zone score family because the 8-inch and 3.39-foot sea-level-rise fields are sparsely populated."
+      "The website flood toggle uses the flood-zone score family because the 8-inch and 3.39-foot sea-level-rise fields are sparsely populated.",
+      "Dimension-specific variable selection follows the curated design reference rather than municipality-level correlation ranking."
     ]
   },
   "scoreFieldMap": {
@@ -29,484 +30,566 @@
       "adaptive_incapacity": "ac_fz"
     }
   },
+  "dimensionConfig": {
+    "exposure": {
+      "label": "Exposure",
+      "variables": null,
+      "byHazard": {
+        "heat": [
+          {
+            "id": "avgtemp",
+            "label": "Extreme heat (land surface temp)"
+          }
+        ],
+        "flood": [
+          {
+            "id": "fzp",
+            "label": "Flood risk (FEMA flood zones)"
+          },
+          {
+            "id": "slr8inp",
+            "label": "Future storm surge with 8\" of sea level rise"
+          },
+          {
+            "id": "slr339p",
+            "label": "Future storm surge with 3'5\" of sea level rise"
+          }
+        ]
+      }
+    },
+    "sensitivity": {
+      "label": "Sensitivity",
+      "variables": [
+        {
+          "id": "ovrcwdp",
+          "label": "Overcrowded housing units"
+        },
+        {
+          "id": "grpqp",
+          "label": "Population in group quarters"
+        },
+        {
+          "id": "u5p",
+          "label": "Age 5 or below"
+        },
+        {
+          "id": "p65p",
+          "label": "Age 65 and up"
+        },
+        {
+          "id": "blt80p",
+          "label": "Central air conditioning",
+          "proxyFor": "Design reference indicator proxied with `blt80p` (housing units built in 1980 or later), the closest available field in the provided MAPC files."
+        },
+        {
+          "id": "blt59p",
+          "label": "Basements at risk of flooding",
+          "proxyFor": "Design reference indicator proxied with `blt59p` (housing units built before 1960), the closest available field in the provided MAPC files."
+        },
+        {
+          "id": "disp",
+          "label": "Disability prevalence"
+        },
+        {
+          "id": "hrtdp",
+          "label": "Cardiovascular disease prevalence"
+        },
+        {
+          "id": "asthp",
+          "label": "Asthma hospitalization rate"
+        },
+        {
+          "id": "diabp",
+          "label": "Diabetes prevalence"
+        },
+        {
+          "id": "jobexpp",
+          "label": "Highly exposed workers"
+        }
+      ],
+      "byHazard": null
+    },
+    "adaptive_incapacity": {
+      "label": "Adaptive Incapacity",
+      "variables": [
+        {
+          "id": "rhup",
+          "label": "Renter-occupied housing units"
+        },
+        {
+          "id": "mobhup",
+          "label": "Mobile housing units"
+        },
+        {
+          "id": "novehp",
+          "label": "Households w/o a vehicle"
+        },
+        {
+          "id": "nointp",
+          "label": "Households w/o internet access"
+        },
+        {
+          "id": "hsplusp",
+          "label": "Educational attainment"
+        },
+        {
+          "id": "unempp",
+          "label": "Unemployment rate"
+        },
+        {
+          "id": "mhi",
+          "label": "Median household income"
+        },
+        {
+          "id": "povp",
+          "label": "Poverty rate"
+        },
+        {
+          "id": "hisp",
+          "label": "Latinx population"
+        },
+        {
+          "id": "nhbp",
+          "label": "Black population"
+        },
+        {
+          "id": "nhasp",
+          "label": "Asian population"
+        },
+        {
+          "id": "nhothp",
+          "label": "Indigenous, multi or another race"
+        },
+        {
+          "id": "aln65p",
+          "label": "Age 65 and up living alone"
+        },
+        {
+          "id": "sngparp",
+          "label": "Single-parent families"
+        },
+        {
+          "id": "lngisop",
+          "label": "Linguistic isolation"
+        },
+        {
+          "id": "nohinsp",
+          "label": "Population w/o health insurance"
+        },
+        {
+          "id": "dres15p",
+          "label": "Population living in different residence"
+        }
+      ],
+      "byHazard": null
+    }
+  },
+  "availableVariablesBySelection": {
+    "heat": {
+      "exposure": [
+        "avgtemp"
+      ],
+      "sensitivity": [
+        "ovrcwdp",
+        "grpqp",
+        "u5p",
+        "p65p",
+        "blt80p",
+        "blt59p",
+        "disp",
+        "hrtdp",
+        "asthp",
+        "diabp",
+        "jobexpp"
+      ],
+      "adaptive_incapacity": [
+        "rhup",
+        "mobhup",
+        "novehp",
+        "nointp",
+        "hsplusp",
+        "unempp",
+        "mhi",
+        "povp",
+        "hisp",
+        "nhbp",
+        "nhasp",
+        "nhothp",
+        "aln65p",
+        "sngparp",
+        "lngisop",
+        "nohinsp",
+        "dres15p"
+      ]
+    },
+    "flood": {
+      "exposure": [
+        "fzp",
+        "slr8inp",
+        "slr339p"
+      ],
+      "sensitivity": [
+        "ovrcwdp",
+        "grpqp",
+        "u5p",
+        "p65p",
+        "blt80p",
+        "blt59p",
+        "disp",
+        "hrtdp",
+        "asthp",
+        "diabp",
+        "jobexpp"
+      ],
+      "adaptive_incapacity": [
+        "rhup",
+        "mobhup",
+        "novehp",
+        "nointp",
+        "hsplusp",
+        "unempp",
+        "mhi",
+        "povp",
+        "hisp",
+        "nhbp",
+        "nhasp",
+        "nhothp",
+        "aln65p",
+        "sngparp",
+        "lngisop",
+        "nohinsp",
+        "dres15p"
+      ]
+    }
+  },
+  "defaultVariablesBySelection": {
+    "heat": {
+      "exposure": [
+        "avgtemp"
+      ],
+      "sensitivity": [
+        "ovrcwdp",
+        "grpqp",
+        "u5p",
+        "p65p"
+      ],
+      "adaptive_incapacity": [
+        "rhup",
+        "mobhup",
+        "novehp",
+        "nointp"
+      ]
+    },
+    "flood": {
+      "exposure": [
+        "fzp",
+        "slr8inp",
+        "slr339p"
+      ],
+      "sensitivity": [
+        "ovrcwdp",
+        "grpqp",
+        "u5p",
+        "p65p"
+      ],
+      "adaptive_incapacity": [
+        "rhup",
+        "mobhup",
+        "novehp",
+        "nointp"
+      ]
+    }
+  },
   "variableMeta": [
     {
       "id": "ovrcwdp",
       "description": "Proportion of occupied housing units with overcrowding (more than one occupant per room)",
-      "shortLabel": "Overcrowded housing",
+      "shortLabel": "Overcrowded housing units",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "grpqp",
       "description": "Proportion of population living in group quarters",
-      "shortLabel": "Group quarters population",
+      "shortLabel": "Population in group quarters",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "u5p",
       "description": "Proportion of population age 5 or below",
-      "shortLabel": "Children age 5 and under",
+      "shortLabel": "Age 5 or below",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "p65p",
       "description": "Proportion of population age 65 and up",
-      "shortLabel": "Residents age 65 and over",
+      "shortLabel": "Age 65 and up",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "disp",
       "description": "Percentage of population with a disability",
-      "shortLabel": "Residents with a disability",
+      "shortLabel": "Disability prevalence",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "blt59p",
       "description": "Proportion of housing units built before 1960",
-      "shortLabel": "Homes built before 1960",
+      "shortLabel": "Basements at risk of flooding",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": "Design reference indicator proxied with `blt59p` (housing units built before 1960), the closest available field in the provided MAPC files."
     },
     {
       "id": "blt80p",
       "description": "Proportion of housing units built in 1980 or later",
-      "shortLabel": "Homes built since 1980",
+      "shortLabel": "Central air conditioning",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": "Design reference indicator proxied with `blt80p` (housing units built in 1980 or later), the closest available field in the provided MAPC files."
     },
     {
       "id": "hrtdp",
       "description": "Proportion of population with cardiovascular disease",
-      "shortLabel": "Cardiovascular disease",
+      "shortLabel": "Cardiovascular disease prevalence",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "diabp",
       "description": "Proportion of population with diabetes",
       "shortLabel": "Diabetes prevalence",
       "coverageCount": 97,
-      "coverageRate": 0.9603960396039604
+      "coverageRate": 0.9603960396039604,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "asthp",
       "description": "Asthma hospitalization rate (cases per 100 residents)",
       "shortLabel": "Asthma hospitalization rate",
       "coverageCount": 92,
-      "coverageRate": 0.9108910891089109
+      "coverageRate": 0.9108910891089109,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "jobexpp",
       "description": "Population working outside (firefighters, construction workers, farmers, fishers, and forestry workers)",
-      "shortLabel": "Outdoor workers",
+      "shortLabel": "Highly exposed workers",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "sensitivity",
+      "proxyFor": null
     },
     {
       "id": "rhup",
       "description": "Proportion of housing units that are renter-occupied",
-      "shortLabel": "Renter-occupied housing",
+      "shortLabel": "Renter-occupied housing units",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "mobhup",
       "description": "Proportion of occupied housing units that are mobile housing",
-      "shortLabel": "Mobile housing",
+      "shortLabel": "Mobile housing units",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "novehp",
       "description": "Proportion of occupied housing units with no vehicle",
-      "shortLabel": "Households without a vehicle",
+      "shortLabel": "Households w/o a vehicle",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "nointp",
       "description": "Percentage of households without internet access",
-      "shortLabel": "Households without internet",
+      "shortLabel": "Households w/o internet access",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "hsplusp",
       "description": "Percentage of people with a HS diploma or higher",
-      "shortLabel": "High school diploma or higher",
+      "shortLabel": "Educational attainment",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "unempp",
       "description": "Unemployment rate",
       "shortLabel": "Unemployment rate",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "mhi",
       "description": "Median household income",
       "shortLabel": "Median household income",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "povp",
       "description": "Poverty rate",
       "shortLabel": "Poverty rate",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "aln65p",
       "description": "Proportion of population age 65 and up living alone",
-      "shortLabel": "Older adults living alone",
+      "shortLabel": "Age 65 and up living alone",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "hisp",
       "description": "Proportion population identifying as Hispanic",
-      "shortLabel": "Hispanic population",
+      "shortLabel": "Latinx population",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "nhbp",
       "description": "Proportion of population identifying as Black or African-American",
       "shortLabel": "Black population",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "nhasp",
       "description": "Proportion population identifying as Asian",
       "shortLabel": "Asian population",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "nhothp",
       "description": "Proportion of population identifying as American Indian, Alaskan Native, Native Hawaiian, Pacific Islander, some other race, or two or more races",
-      "shortLabel": "Other race or multiracial population",
+      "shortLabel": "Indigenous, multi or another race",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "sngparp",
       "description": "Single-parent families",
       "shortLabel": "Single-parent families",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "lngisop",
       "description": "Linguistic isolation (no one over 14 speaking English very well)",
       "shortLabel": "Linguistic isolation",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "dres15p",
       "description": "Population living in different residences from 5 years prior",
-      "shortLabel": "Moved in past 5 years",
+      "shortLabel": "Population living in different residence",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "nohinsp",
       "description": "Proportion of population without health insurance",
-      "shortLabel": "Residents without health insurance",
+      "shortLabel": "Population w/o health insurance",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "adaptive_incapacity",
+      "proxyFor": null
     },
     {
       "id": "avgtemp",
       "description": "Exposure (Raw): Average land surface temperature per housing unit above air temperature on a hot day",
-      "shortLabel": "Average land-surface heat",
+      "shortLabel": "Extreme heat (land surface temp)",
       "coverageCount": 101,
-      "coverageRate": 1
+      "coverageRate": 1,
+      "dimension": "exposure",
+      "proxyFor": null
     },
     {
       "id": "fzp",
       "description": "Exposure (Raw): Proportion of housing units in census tract located within a flood zone",
-      "shortLabel": "Housing in flood zone",
+      "shortLabel": "Flood risk (FEMA flood zones)",
       "coverageCount": 100,
-      "coverageRate": 0.9900990099009901
+      "coverageRate": 0.9900990099009901,
+      "dimension": "exposure",
+      "proxyFor": null
     },
     {
       "id": "slr8inp",
       "description": "Exposure (Raw): Proportion of housing units in each census tract expected to a 1% chance storm surge under the 8 in. sea level rise scenario",
-      "shortLabel": "Housing in 8-inch storm surge",
+      "shortLabel": "Future storm surge with 8\" of sea level rise",
       "coverageCount": 15,
-      "coverageRate": 0.1485148514851485
+      "coverageRate": 0.1485148514851485,
+      "dimension": "exposure",
+      "proxyFor": null
     },
     {
       "id": "slr339p",
       "description": "Exposure (Raw): Proportion of housing units in each census tract expected to a 1% chance storm surge under the 3.39 ft. (40 in.) sea level rise scenario",
-      "shortLabel": "Housing in 40-inch storm surge",
+      "shortLabel": "Future storm surge with 3'5\" of sea level rise",
       "coverageCount": 15,
-      "coverageRate": 0.1485148514851485
+      "coverageRate": 0.1485148514851485,
+      "dimension": "exposure",
+      "proxyFor": null
     }
   ],
-  "rankedVariables": {
-    "heat": {
-      "exposure": [
-        "avgtemp",
-        "rhup",
-        "novehp",
-        "povp",
-        "lngisop",
-        "hsplusp",
-        "ovrcwdp",
-        "nohinsp",
-        "sngparp",
-        "mhi",
-        "nointp",
-        "asthp",
-        "hisp",
-        "blt59p",
-        "dres15p",
-        "blt80p",
-        "disp",
-        "nhothp",
-        "nhbp",
-        "fzp",
-        "p65p",
-        "unempp",
-        "diabp",
-        "jobexpp",
-        "u5p",
-        "hrtdp",
-        "nhasp",
-        "slr8inp",
-        "aln65p",
-        "grpqp",
-        "mobhup",
-        "slr339p"
-      ],
-      "sensitivity": [
-        "nointp",
-        "disp",
-        "sngparp",
-        "mhi",
-        "hsplusp",
-        "diabp",
-        "asthp",
-        "nohinsp",
-        "jobexpp",
-        "ovrcwdp",
-        "povp",
-        "hisp",
-        "lngisop",
-        "rhup",
-        "avgtemp",
-        "unempp",
-        "novehp",
-        "slr339p",
-        "blt59p",
-        "hrtdp",
-        "blt80p",
-        "nhbp",
-        "slr8inp",
-        "aln65p",
-        "nhothp",
-        "u5p",
-        "nhasp",
-        "mobhup",
-        "dres15p",
-        "grpqp",
-        "p65p",
-        "fzp"
-      ],
-      "adaptive_incapacity": [
-        "povp",
-        "rhup",
-        "sngparp",
-        "hsplusp",
-        "lngisop",
-        "novehp",
-        "nohinsp",
-        "ovrcwdp",
-        "avgtemp",
-        "nointp",
-        "mhi",
-        "asthp",
-        "hisp",
-        "disp",
-        "nhbp",
-        "dres15p",
-        "nhothp",
-        "blt59p",
-        "unempp",
-        "blt80p",
-        "jobexpp",
-        "diabp",
-        "p65p",
-        "fzp",
-        "u5p",
-        "aln65p",
-        "nhasp",
-        "mobhup",
-        "slr339p",
-        "hrtdp",
-        "grpqp",
-        "slr8inp"
-      ]
-    },
-    "flood": {
-      "exposure": [
-        "fzp",
-        "slr8inp",
-        "slr339p",
-        "nhothp",
-        "p65p",
-        "hrtdp",
-        "nhbp",
-        "novehp",
-        "u5p",
-        "lngisop",
-        "avgtemp",
-        "rhup",
-        "nhasp",
-        "blt59p",
-        "ovrcwdp",
-        "povp",
-        "hsplusp",
-        "blt80p",
-        "asthp",
-        "aln65p",
-        "dres15p",
-        "sngparp",
-        "diabp",
-        "grpqp",
-        "hisp",
-        "nohinsp",
-        "jobexpp",
-        "disp",
-        "mhi",
-        "mobhup",
-        "unempp",
-        "nointp"
-      ],
-      "sensitivity": [
-        "diabp",
-        "disp",
-        "nointp",
-        "jobexpp",
-        "mhi",
-        "sngparp",
-        "hsplusp",
-        "hrtdp",
-        "slr339p",
-        "ovrcwdp",
-        "nohinsp",
-        "slr8inp",
-        "hisp",
-        "asthp",
-        "povp",
-        "lngisop",
-        "avgtemp",
-        "unempp",
-        "aln65p",
-        "blt80p",
-        "blt59p",
-        "rhup",
-        "nhasp",
-        "p65p",
-        "novehp",
-        "grpqp",
-        "nhbp",
-        "mobhup",
-        "u5p",
-        "fzp",
-        "nhothp",
-        "dres15p"
-      ],
-      "adaptive_incapacity": [
-        "povp",
-        "rhup",
-        "sngparp",
-        "hsplusp",
-        "lngisop",
-        "novehp",
-        "nohinsp",
-        "ovrcwdp",
-        "avgtemp",
-        "nointp",
-        "mhi",
-        "asthp",
-        "hisp",
-        "disp",
-        "nhbp",
-        "dres15p",
-        "nhothp",
-        "blt59p",
-        "unempp",
-        "blt80p",
-        "jobexpp",
-        "diabp",
-        "p65p",
-        "fzp",
-        "u5p",
-        "aln65p",
-        "nhasp",
-        "mobhup",
-        "slr339p",
-        "hrtdp",
-        "grpqp",
-        "slr8inp"
-      ]
-    }
-  },
-  "defaultVariables": {
-    "heat": {
-      "exposure": [
-        "avgtemp",
-        "rhup",
-        "novehp",
-        "povp"
-      ],
-      "sensitivity": [
-        "nointp",
-        "disp",
-        "sngparp",
-        "mhi"
-      ],
-      "adaptive_incapacity": [
-        "povp",
-        "rhup",
-        "sngparp",
-        "hsplusp"
-      ]
-    },
-    "flood": {
-      "exposure": [
-        "fzp",
-        "nhothp",
-        "p65p",
-        "hrtdp"
-      ],
-      "sensitivity": [
-        "diabp",
-        "disp",
-        "nointp",
-        "jobexpp"
-      ],
-      "adaptive_incapacity": [
-        "povp",
-        "rhup",
-        "sngparp",
-        "hsplusp"
-      ]
-    }
-  },
   "municipalities": [
     {
       "municipality": "Acton",

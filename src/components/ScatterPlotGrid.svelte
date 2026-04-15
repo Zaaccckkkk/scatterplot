@@ -7,9 +7,12 @@
   export let scoreField = "";
   export let dimension = "exposure";
   export let hazardLabel = "Heat";
-  export let selectedMunicipality = null;
+  export let selectedMunicipalities = [];
+  export let pinnedMunicipalities = [];
   export let hoveredMunicipality = null;
-  export let onToggleSelection = () => {};
+  export let onSelectMunicipalities = () => {};
+  export let onTogglePin = () => {};
+  export let onClearSelection = () => {};
   export let onHover = () => {};
   export let onLeave = () => {};
 </script>
@@ -23,9 +26,12 @@
         {scoreField}
         {dimension}
         {hazardLabel}
-        {selectedMunicipality}
+        {selectedMunicipalities}
+        {pinnedMunicipalities}
         {hoveredMunicipality}
-        {onToggleSelection}
+        {onSelectMunicipalities}
+        {onTogglePin}
+        {onClearSelection}
         {onHover}
         {onLeave}
       />

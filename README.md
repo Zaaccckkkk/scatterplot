@@ -74,13 +74,20 @@ The municipality summary is an unweighted mean of tract-level values. The raw fi
 
 ## Variable selection logic
 
-The raw MAPC files do not include a direct lookup table that assigns every raw indicator to a single vulnerability dimension. To avoid inventing that mapping, the website uses this approach:
+The website now uses a curated indicator mapping that follows the project design reference rather than municipality-level correlation ranking.
 
-- all tract-derived indicators are available in the variable selector
-- for each hazard/dimension combination, the default four variables are the strongest municipality-level Pearson correlations with the selected score
-- defaults must also have broad municipality coverage, so sparse coastal indicators do not dominate the first view
+- the variable selector only shows indicators assigned to the current hazard/dimension view
+- exposure is hazard-specific: heat exposure only uses extreme heat, while flood exposure uses the three flood-related indicators
+- sensitivity and adaptive incapacity use shared indicator lists across heat and flood
+- the default selected variables are the first available indicators in the curated list, up to four scatter plots
+- this keeps the interaction aligned with the conceptual MAPC framework used in the design materials
 
-This keeps the defaults data-driven while still letting users choose any available indicator.
+The UI uses the term Adaptive Incapacity, matching the internal score-field key `adaptive_incapacity` and the existing `ac_*` MAPC fields.
+
+Two design-reference indicators do not appear verbatim in the provided MAPC files, so the implementation uses the closest available fields and documents them in code and the cleaned metadata:
+
+- Central air conditioning -> `blt80p`
+- Basements at risk of flooding -> `blt59p`
 
 ## Run locally
 
@@ -108,6 +115,68 @@ Create a production build:
 npm run build
 ```
 
+## Publish as a real website
+
+This project is configured to deploy as a static website on GitHub Pages, so it can live at a URL like:
+
+```text
+https://<your-github-username>.github.io/<your-repo-name>/
+```
+
+For example, if your GitHub username is `Zaaccckkkk` and the repository is named `scatterplot`, the published site URL will be:
+
+```text
+https://Zaaccckkkk.github.io/scatterplot/
+```
+
+### What was added to support this
+
+- `vite.config.js` now detects the GitHub Pages base path automatically during GitHub Actions builds
+- `.github/workflows/deploy.yml` builds and deploys the site to GitHub Pages
+- `public/.nojekyll` ensures GitHub Pages serves the generated static files directly
+
+### How to publish it
+
+1. Push this project to a GitHub repository.
+2. Make sure your default branch is `main`.
+3. In GitHub, open the repository settings.
+4. Go to `Settings` -> `Pages`.
+5. Under `Build and deployment`, set `Source` to `GitHub Actions`.
+6. Push to `main`, or manually run the `Deploy To GitHub Pages` workflow from the `Actions` tab.
+7. After the workflow finishes, GitHub will publish the site at:
+
+```text
+https://<your-github-username>.github.io/<your-repo-name>/
+```
+
+### Important note about data files
+
+The deployment workflow builds from the committed cleaned files in `src/data/`.
+That means:
+
+- you do **not** need `raw_data/` on GitHub for the website to deploy
+- if you change the raw MAPC inputs locally, run:
+
+```bash
+npm run preprocess
+```
+
+and commit the updated files in `src/data/` before pushing
+
+### Optional: build locally for a GitHub Pages path
+
+If you want to test a Pages-style base path locally, you can build with:
+
+```bash
+BASE_PATH=/scatterplot/ npm run build
+```
+
+Then preview the production output with:
+
+```bash
+npm run preview
+```
+
 ## Project structure
 
 - `raw_data/` original MAPC files
@@ -124,4 +193,4 @@ npm run build
 ## Remaining ambiguities
 
 - The MAPC metadata workbook describes field meanings but does not fully document a canonical municipality aggregation method for every indicator.
-- The workbook also does not provide an explicit raw-variable-to-dimension crosswalk for the interactive selector, so the default variable ranking is inferred from the observed municipality-level relationships in the provided data.
+- The provided files do not include literal fields for central air conditioning or basements at risk of flooding, so the site maps those design-reference indicators to the closest available housing fields: `blt80p` and `blt59p`.

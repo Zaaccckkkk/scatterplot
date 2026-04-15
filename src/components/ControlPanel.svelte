@@ -4,14 +4,15 @@
   export let hazard = "heat";
   export let dimension = "exposure";
   export let selectedVariables = [];
-  export let variableMeta = [];
-  export let rankings = {};
+  export let availableVariables = [];
+  export let maxVariables = 4;
   export let onHazardChange = () => {};
   export let onDimensionChange = () => {};
   export let onToggleVariable = () => {};
   export let onUseRecommended = () => {};
   export let onClearSelection = () => {};
-  export let selectedMunicipality = null;
+  export let selectedMunicipalities = [];
+  export let pinnedMunicipalities = [];
 
   const hazards = [
     { id: "heat", label: "Heat" },
@@ -21,141 +22,124 @@
   const dimensions = [
     { id: "exposure", label: "Exposure" },
     { id: "sensitivity", label: "Sensitivity" },
-    { id: "adaptive_incapacity", label: "Adaptive incapacity" },
+    { id: "adaptive_incapacity", label: "Adaptive Incapacity" },
   ];
 
-  $: rankedIds = rankings?.[hazard]?.[dimension] ?? [];
-  $: orderedVariables = [
-    ...variableMeta.filter((item) => selectedVariables.includes(item.id)),
-    ...rankedIds
-      .map((id) => variableMeta.find((item) => item.id === id))
-      .filter((item) => item && !selectedVariables.includes(item.id)),
-    ...variableMeta.filter(
-      (item) =>
-        !selectedVariables.includes(item.id) && !rankedIds.includes(item.id),
-    ),
-  ];
+  let variableMenuOpen = false;
 </script>
 
 <section class="panel">
-  <div class="panel-heading">
-    <div>
-      <p class="eyebrow">Interactive controls</p>
-      <h2>Choose the view</h2>
+  <div class="control-strip">
+    <div class="control-cluster">
+      <span class="group-label">Hazard</span>
+      <div class="pill-row">
+        {#each hazards as item}
+          <button
+            type="button"
+            class:active={hazard === item.id}
+            on:click={() => onHazardChange(item.id)}
+          >
+            {item.label}
+          </button>
+        {/each}
+      </div>
     </div>
-    <button class="ghost-button" type="button" on:click={onUseRecommended}>
-      Use recommended 4
-    </button>
-  </div>
 
-  <div class="control-group">
-    <span class="group-label">Hazard</span>
-    <div class="pill-row">
-      {#each hazards as item}
-        <button
-          type="button"
-          class:active={hazard === item.id}
-          on:click={() => onHazardChange(item.id)}
-        >
-          {item.label}
-        </button>
-      {/each}
+    <div class="control-cluster">
+      <span class="group-label">Dimension</span>
+      <div class="pill-row">
+        {#each dimensions as item}
+          <button
+            type="button"
+            class:active={dimension === item.id}
+            on:click={() => onDimensionChange(item.id)}
+          >
+            {item.label}
+          </button>
+        {/each}
+      </div>
     </div>
-  </div>
 
-  <div class="control-group">
-    <span class="group-label">Vulnerability dimension</span>
-    <div class="pill-row">
-      {#each dimensions as item}
-        <button
-          type="button"
-          class:active={dimension === item.id}
-          on:click={() => onDimensionChange(item.id)}
-        >
-          {item.label}
-        </button>
-      {/each}
-    </div>
-  </div>
-
-  <div class="control-group">
-    <div class="group-headline">
+    <div class="control-cluster variable-cluster">
       <span class="group-label">Variables</span>
-      <span class="selection-count">
-        {selectedVariables.length} selected
-      </span>
-    </div>
-    <p class="hint">
-      The default set is the strongest municipality-level associations for
-      {hazard} {dimensionLabel(dimension).toLowerCase()} with broad data
-      coverage.
-    </p>
-    <div class="variable-list">
-      {#each orderedVariables as item}
-        <label class:selected={selectedVariables.includes(item.id)}>
-          <input
-            type="checkbox"
-            checked={selectedVariables.includes(item.id)}
-            on:change={() => onToggleVariable(item.id)}
-          />
-          <span class="variable-copy">
-            <span class="variable-label">{item.shortLabel}</span>
-            <span class="variable-meta">
-              {Math.round(item.coverageRate * 100)}% coverage
+      <details class="variable-dropdown" bind:open={variableMenuOpen}>
+        <summary>
+          <span>{selectedVariables.length} selected</span>
+          <strong>{dimensionLabel(dimension)}</strong>
+        </summary>
+        <div class="dropdown-menu">
+          <div class="dropdown-actions">
+            <button class="ghost-button" type="button" on:click={onUseRecommended}>
+              Use defaults
+            </button>
+            <span class="selection-count">
+              {selectedVariables.length} of {Math.min(availableVariables.length, maxVariables)}
             </span>
-            <span class="variable-description">{item.description}</span>
-          </span>
-        </label>
-      {/each}
-    </div>
-  </div>
+          </div>
 
-  <div class="selection-box">
-    <div>
-      <span class="group-label">Linked selection</span>
-      <p>
-        {#if selectedMunicipality}
-          {selectedMunicipality} is pinned across all plots.
-        {:else}
-          Click any municipality dot to keep it highlighted.
-        {/if}
-      </p>
+          <div class="variable-list">
+            {#each availableVariables as item}
+              <label class:selected={selectedVariables.includes(item.id)}>
+                <input
+                  type="checkbox"
+                  checked={selectedVariables.includes(item.id)}
+                  disabled={!selectedVariables.includes(item.id) && selectedVariables.length >= maxVariables}
+                  on:change={() => onToggleVariable(item.id)}
+                />
+                <span class="variable-copy">
+                  <span class="variable-label">{item.shortLabel}</span>
+                  <span class="variable-meta">
+                    {Math.round(item.coverageRate * 100)}% coverage
+                  </span>
+                </span>
+              </label>
+            {/each}
+          </div>
+          <p class="limit-note">Choose up to {maxVariables} variables.</p>
+        </div>
+      </details>
     </div>
-    <button
-      type="button"
-      class="ghost-button"
-      disabled={!selectedMunicipality}
-      on:click={onClearSelection}
-    >
-      Reset selection
-    </button>
+
+    <div class="control-cluster actions-cluster">
+      <span class="group-label">Highlights</span>
+      <div class="status-line">
+        <span>{pinnedMunicipalities.length} pinned</span>
+        <span>{selectedMunicipalities.length} selected</span>
+      </div>
+      <button
+        type="button"
+        class="ghost-button"
+        disabled={!selectedMunicipalities.length && !pinnedMunicipalities.length}
+        on:click={onClearSelection}
+      >
+        Reset
+      </button>
+    </div>
   </div>
 </section>
 
 <style>
   .panel {
-    padding: 1.4rem;
-    border-radius: 24px;
-    background: rgba(252, 251, 248, 0.78);
+    position: relative;
+    z-index: 40;
+    isolation: isolate;
+    overflow: visible;
+    padding: 0.9rem 1rem;
+    border-radius: 20px;
+    background: rgba(252, 251, 248, 0.82);
     border: 1px solid rgba(62, 78, 90, 0.12);
-    box-shadow: 0 16px 36px rgba(43, 58, 70, 0.08);
+    box-shadow: 0 14px 30px rgba(43, 58, 70, 0.07);
     backdrop-filter: blur(14px);
   }
 
-  .panel-heading,
-  .group-headline,
-  .selection-box {
+  .control-strip,
+  .control-cluster,
+  .dropdown-actions {
     display: flex;
     gap: 1rem;
     align-items: center;
-    justify-content: space-between;
   }
 
-  .panel-heading {
-    margin-bottom: 1.2rem;
-  }
-
-  .eyebrow,
   .group-label,
   .selection-count {
     margin: 0;
@@ -165,24 +149,24 @@
     color: #6f8088;
   }
 
-  h2 {
-    margin: 0.2rem 0 0;
-    font-family: "Iowan Old Style", "Georgia", serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #21313b;
+  .control-strip {
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
 
-  .control-group + .control-group,
-  .selection-box {
-    margin-top: 1.25rem;
+  .control-cluster {
+    flex-wrap: wrap;
+  }
+
+  .variable-cluster {
+    position: relative;
+    z-index: 80;
   }
 
   .pill-row {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-top: 0.6rem;
   }
 
   .pill-row button,
@@ -197,6 +181,46 @@
       transform 140ms ease,
       background 140ms ease,
       border-color 140ms ease;
+  }
+
+  .variable-dropdown {
+    position: relative;
+    z-index: 120;
+  }
+
+  .variable-dropdown summary {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    padding: 0.58rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 76, 93, 0.16);
+    background: rgba(255, 255, 255, 0.86);
+    color: #233540;
+  }
+
+  .variable-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .variable-dropdown[open] summary {
+    border-color: rgba(30, 111, 116, 0.35);
+    background: rgba(231, 245, 245, 0.92);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 1200;
+    width: min(360px, calc(100vw - 2rem));
+    padding: 0.85rem;
+    border-radius: 18px;
+    border: 1px solid rgba(52, 76, 93, 0.12);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 20px 40px rgba(43, 58, 70, 0.12);
   }
 
   .pill-row button:hover,
@@ -220,18 +244,23 @@
     cursor: not-allowed;
   }
 
-  .hint {
-    margin: 0.45rem 0 0.85rem;
-    color: #536570;
-    font-size: 0.95rem;
+  .dropdown-actions {
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
   }
 
   .variable-list {
     display: grid;
     gap: 0.7rem;
-    max-height: 26rem;
+    max-height: 18rem;
     overflow: auto;
     padding-right: 0.35rem;
+  }
+
+  .limit-note {
+    margin: 0.7rem 0 0;
+    color: #60717c;
+    font-size: 0.82rem;
   }
 
   label {
@@ -275,23 +304,23 @@
   }
 
   .variable-meta,
-  .variable-description,
-  .selection-box p {
+  .status-line {
     color: #60717c;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     margin: 0;
   }
 
-  .selection-box {
-    padding: 0.95rem 1rem;
-    border-radius: 20px;
-    border: 1px solid rgba(200, 93, 66, 0.18);
-    background: rgba(249, 238, 232, 0.72);
+  .actions-cluster {
+    margin-left: auto;
+  }
+
+  .status-line {
+    display: flex;
+    gap: 0.65rem;
   }
 
   @media (max-width: 900px) {
-    .panel-heading,
-    .selection-box {
+    .control-strip {
       align-items: flex-start;
       flex-direction: column;
     }
